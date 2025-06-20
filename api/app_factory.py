@@ -101,6 +101,7 @@ def initialize_extensions(app: DifyApp):
             logging.info(f"Loaded {short_name} ({round((end_time - start_time) * 1000, 2)} ms)")
 
 
+# 数据库脚本执行入口
 def create_migrations_app():
     app = create_flask_app_with_configs()
     from extensions import ext_database, ext_migrate
