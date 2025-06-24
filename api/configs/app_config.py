@@ -71,6 +71,7 @@ class DifyConfig(
     # **Before using, please contact business@dify.ai by email to inquire about licensing matters.**
     EnterpriseFeatureConfig,
 ):
+    # 使用 Pydantic 的 SettingsConfigDict 配置读取配置文件
     model_config = SettingsConfigDict(
         # read from dotenv format config file
         env_file=".env",

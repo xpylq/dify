@@ -1,9 +1,20 @@
+# 导入 Python 内置的枚举模块，用于创建枚举类
 import enum
+# 导入 JSON 处理模块，用于序列化和反序列化JSON数据
 import json
+# 导入类型提示：Optional 用于表示可选值（值或None），cast用于类型断言
 from typing import Optional, cast
 
+# 从 Flask-Login 导入用户混合类，提供用户认证所需的基本方法和属性
 from flask_login import UserMixin  # type: ignore
+
+# 导入SQLAlchemy的函数模块，提供SQL函数（如current_timestamp()）
 from sqlalchemy import func
+
+# 导入ORM组件：
+# 1. Mapped 定义映射类型
+# 2. mapped_column 声明数据库列
+# 3. reconstructor 用于ORM加载后的初始化
 from sqlalchemy.orm import Mapped, mapped_column, reconstructor
 
 from models.base import Base
@@ -11,7 +22,10 @@ from models.base import Base
 from .engine import db
 from .types import StringUUID
 
-
+"""
+定义枚举
+1. enum.StrEnum 表示每个枚举成员都是字符串类型（Python 3.11+ 支持）
+"""
 class TenantAccountRole(enum.StrEnum):
     OWNER = "owner"
     ADMIN = "admin"
@@ -19,6 +33,7 @@ class TenantAccountRole(enum.StrEnum):
     NORMAL = "normal"
     DATASET_OPERATOR = "dataset_operator"
 
+    # 定义静态方法，不需要枚举实例即可调用
     @staticmethod
     def is_valid_role(role: str) -> bool:
         if not role:
@@ -79,9 +94,13 @@ class AccountStatus(enum.StrEnum):
     BANNED = "banned"
     CLOSED = "closed"
 
-
+# 定义 accounts 表对应的模型
 class Account(UserMixin, Base):
+    # 定义关联的表名
     __tablename__ = "accounts"
+    # 定义表级参数：
+    # id 为主键索引，索引名为 account_pkey
+    # email 为普通索引，索引名为 account_email_idx
     __table_args__ = (db.PrimaryKeyConstraint("id", name="account_pkey"), db.Index("account_email_idx", "email"))
 
     id: Mapped[str] = mapped_column(StringUUID, server_default=db.text("uuid_generate_v4()"))
@@ -96,6 +115,7 @@ class Account(UserMixin, Base):
     last_login_at = db.Column(db.DateTime)
     last_login_ip = db.Column(db.String(255))
     last_active_at = db.Column(db.DateTime, nullable=False, server_default=func.current_timestamp())
+    # 等效为 status VARCHAR(16) DEFAULT 'active'
     status = db.Column(db.String(16), nullable=False, server_default=db.text("'active'::character varying"))
     initialized_at = db.Column(db.DateTime)
     created_at = db.Column(db.DateTime, nullable=False, server_default=func.current_timestamp())
@@ -106,6 +126,12 @@ class Account(UserMixin, Base):
         self.role: Optional[TenantAccountRole] = None
         self._current_tenant: Optional[Tenant] = None
 
+    """
+    @property 的作用是将类方法转换为只读属性或可计算属性，实现对属性的封装和控制访问
+    调用时候直接变为属性调用：
+    account=Account
+    account.is_password_set
+    """
     @property
     def is_password_set(self):
         return self.password is not None
@@ -114,6 +140,9 @@ class Account(UserMixin, Base):
     def current_tenant(self):
         return self._current_tenant
 
+    """
+    @current_tenant.setter 与 @property 配套使用，用于定义设置属性时的额外逻辑
+    """
     @current_tenant.setter
     def current_tenant(self, tenant: "Tenant"):
         ta = db.session.query(TenantAccountJoin).filter_by(tenant_id=tenant.id, account_id=self.id).first()
@@ -154,6 +183,10 @@ class Account(UserMixin, Base):
         status_str = self.status
         return AccountStatus(status_str)
 
+    """
+    @classmethod 定义类方法，方法首个参数为cls（类本身），用于操作类级属性或构造类实例
+    通过 类名.方法名() 调用，无需实例化
+    """
     @classmethod
     def get_by_openid(cls, provider: str, open_id: str):
         account_integrate = (
