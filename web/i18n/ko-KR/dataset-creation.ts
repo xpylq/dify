@@ -1,8 +1,6 @@
 const translation = {
   steps: {
     header: {
-      creation: '지식 생성',
-      update: '데이터 추가',
       fallbackRoute: '지식',
     },
     one: '데이터 소스 선택',
@@ -23,6 +21,7 @@ const translation = {
     uploader: {
       title: '텍스트 파일 업로드',
       button: '파일이나 폴더를 끌어서 놓기',
+      buttonSingleFile: '파일을 끌어서 놓기',
       browse: '찾아보기',
       tip: '{{supportTypes}}을 (를) 지원합니다. 파일당 최대 크기는 {{size}}MB 입니다.',
       validation: {
@@ -52,7 +51,6 @@ const translation = {
       failed: '생성에 실패했습니다',
     },
     website: {
-      firecrawlDocLink: 'https://docs.dify.ai/en/guides/knowledge-base/create-knowledge-and-upload-documents/import-content-data/sync-from-website',
       limit: '한계',
       options: '옵션',
       firecrawlDoc: 'Firecrawl 문서',
@@ -86,7 +84,6 @@ const translation = {
       waterCrawlNotConfiguredDescription: 'API 키로 Watercrawl 을 구성하여 사용하십시오.',
       watercrawlTitle: 'Watercrawl 로 웹 콘텐츠 추출하기',
       configureFirecrawl: '파이어크롤 구성하기',
-      watercrawlDocLink: '웹사이트에서 동기화하기',
       configureJinaReader: '지나 리더 설정하기',
       waterCrawlNotConfigured: 'Watercrawl 이 설정되어 있지 않습니다.',
       configureWatercrawl: '워터크롤 구성하기',

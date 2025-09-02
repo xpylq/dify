@@ -1,8 +1,6 @@
 const translation = {
   steps: {
     header: {
-      creation: '建立知識庫',
-      update: '上傳檔案',
       fallbackRoute: '知識',
     },
     one: '選擇資料來源',
@@ -23,6 +21,7 @@ const translation = {
     uploader: {
       title: '上傳文字檔案',
       button: '拖拽檔案或檔案夾至此，或者',
+      buttonSingleFile: '拖拽檔案至此，或者',
       browse: '選擇檔案',
       tip: '已支援 {{supportTypes}}，每個檔案不超過 {{size}}MB。',
       validation: {
@@ -61,7 +60,6 @@ const translation = {
       fireCrawlNotConfiguredDescription: '使用 API 金鑰配置 Firecrawl 以使用它。',
       limit: '限制',
       crawlSubPage: '抓取子頁面',
-      firecrawlDocLink: 'https://docs.dify.ai/en/guides/knowledge-base/create-knowledge-and-upload-documents/import-content-data/sync-from-website',
       preview: '預覽',
       configure: '配置',
       excludePaths: '排除路徑',
@@ -87,7 +85,6 @@ const translation = {
       configureFirecrawl: '配置 Firecrawl',
       configureWatercrawl: '配置水爬行',
       watercrawlTitle: '使用 Watercrawl 提取網頁內容',
-      watercrawlDocLink: 'https://docs.dify.ai/zh-TW/guides/knowledge-base/create-knowledge-and-upload-documents/import-content-data/sync-from-website',
       waterCrawlNotConfiguredDescription: '配置 Watercrawl 並使用 API 金鑰來使用它。',
       configureJinaReader: '配置 Jina Reader',
       waterCrawlNotConfigured: 'Watercrawl 尚未配置',

@@ -8,11 +8,12 @@ def init_app(app: DifyApp):
     from flask_cors import CORS  # type: ignore
 
     # 导入各个功能模块的蓝图
-    from controllers.console import bp as console_app_bp  # 控制台应用蓝图
-    from controllers.files import bp as files_bp  # 文件处理蓝图
-    from controllers.inner_api import bp as inner_api_bp  # 内部API蓝图
-    from controllers.service_api import bp as service_api_bp  # 服务API蓝图
-    from controllers.web import bp as web_bp  # Web应用蓝图
+    from controllers.console import bp as console_app_bp
+    from controllers.files import bp as files_bp
+    from controllers.inner_api import bp as inner_api_bp
+    from controllers.mcp import bp as mcp_bp
+    from controllers.service_api import bp as service_api_bp
+    from controllers.web import bp as web_bp
 
     # 注册各个模块蓝图
     CORS(
@@ -49,3 +50,4 @@ def init_app(app: DifyApp):
 
     # 内部API蓝图不需要CORS配置（通常用于服务器内部通信）
     app.register_blueprint(inner_api_bp)
+    app.register_blueprint(mcp_bp)
