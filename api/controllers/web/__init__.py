@@ -1,5 +1,7 @@
+# 导入Flask的蓝图类，用于创建模块化的路由组
 from flask import Blueprint
 
+# 导入自定义的外部API包装器，用于简化API资源的注册
 from libs.external_api import ExternalApi
 
 from .files import FileApi

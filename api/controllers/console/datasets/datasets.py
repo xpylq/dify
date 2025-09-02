@@ -45,7 +45,8 @@ def _validate_description_length(description):
         raise ValueError("Description cannot exceed 400 characters.")
     return description
 
-
+# 知识库列表接口
+# /datasets
 class DatasetListApi(Resource):
     @setup_required
     @login_required
