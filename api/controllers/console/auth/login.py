@@ -42,7 +42,13 @@ class LoginApi(Resource):
     @email_password_login_enabled
     def post(self):
         """Authenticate user and login."""
+        # 使用 Flask-RESTful 的 reqparse 模块来解析和验证登录请求的参数
+        # 创建一个请求解析器实例，用于定义和验证传入的请求参数
         parser = reqparse.RequestParser()
+        # 参数名: email
+        # 类型: email - 自定义验证函数，确保输入是有效的邮箱格式
+        # 必填: required=True - 此参数必须提供
+        # 位置: location="json" - 从请求的 JSON body 中读取
         parser.add_argument("email", type=email, required=True, location="json")
         parser.add_argument("password", type=valid_password, required=True, location="json")
         parser.add_argument("remember_me", type=bool, required=False, default=False, location="json")
